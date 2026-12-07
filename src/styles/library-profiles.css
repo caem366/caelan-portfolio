@@ -1,0 +1,39 @@
+.library-main.library-profile { min-height:calc(100vh - 7.6rem); padding:0 clamp(1.25rem,3vw,3rem) 2.5rem; }
+.profile-heading { display:flex; align-items:baseline; gap:1rem; padding:1.6rem 0 1.15rem; border-bottom:1px solid var(--line); }
+.profile-heading span { color:var(--faint); font-size:.58rem; font-weight:800; letter-spacing:.12em; }
+.profile-heading h1 { margin:0; font-size:clamp(1.7rem,2.4vw,2.3rem); font-weight:750; letter-spacing:-.055em; }
+.profile-heading p { margin:0 0 0 auto; color:var(--muted); font-size:.7rem; }
+.artist-layout { display:grid; grid-template-columns:minmax(17rem,38%) minmax(0,1fr); gap:clamp(1.5rem,3vw,3rem); align-items:stretch; margin:2rem 0 0; }
+.artist-identity { display:grid; grid-template-rows:minmax(15rem,1fr) auto; overflow:hidden; border:1px solid #9db9cd; border-radius:.4rem; background:linear-gradient(145deg,#f8fcff,#cadce9); box-shadow:inset 0 1px #fff,0 .6rem 1.4rem var(--material-shadow); }
+.artist-monogram { display:grid; place-items:center; min-height:18rem; background:radial-gradient(circle at 68% 25%,rgba(255,255,255,.82),transparent 27%),linear-gradient(145deg,#83b9dc,#287eb9 55%,#184c82); box-shadow:inset 0 -1rem 2rem rgba(11,57,94,.18); }
+.artist-monogram span { display:grid; place-items:center; width:min(48%,12rem); aspect-ratio:1; border:1px solid rgba(255,255,255,.72); border-radius:50%; background:linear-gradient(145deg,rgba(255,255,255,.35),rgba(255,255,255,.07)); box-shadow:inset 0 1px rgba(255,255,255,.8),0 .7rem 1.5rem rgba(9,61,102,.24); color:#fff; font-size:clamp(2.4rem,5vw,4.5rem); font-weight:800; letter-spacing:-.09em; text-shadow:0 1px 3px rgba(8,59,99,.3); }
+.artist-identity-label { display:grid; gap:.2rem; padding:1rem 1.25rem; border-top:1px solid #9db9cd; background:linear-gradient(#f8fcff,#dceaf4); }
+.artist-identity-label span,.artist-facts dt,.credit-organization,.credit-number { color:#34749f; font-size:.58rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.artist-identity-label strong { font-size:1.2rem; letter-spacing:-.03em; }
+.artist-identity-label small { color:var(--muted); font-size:.7rem; }
+.artist-info { display:flex; flex-direction:column; min-width:0; }
+.artist-lead { max-width:50rem; margin:.2rem 0 1.8rem; font-size:clamp(1.15rem,1.7vw,1.6rem); font-weight:620; line-height:1.4; letter-spacing:-.035em; }
+.artist-liner-note { max-width:47rem; margin:0 0 1.5rem; padding:1rem 1.2rem; border-left:3px solid #2288c9; background:linear-gradient(90deg,rgba(116,184,226,.15),transparent); color:var(--text); font-size:.88rem; line-height:1.65; }
+.artist-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; margin:0; border-top:1px solid var(--line); }
+.artist-facts div { padding:1rem 0; border-bottom:1px solid var(--line); }
+.artist-facts dt { margin-bottom:.55rem; }
+.artist-facts dd { margin:0; font-size:.86rem; font-weight:650; line-height:1.5; }
+.artist-facts dd span { color:var(--muted); font-size:.76rem; font-weight:400; }
+.profile-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.8rem; }
+.artist-info .profile-actions { margin-top:auto; padding-top:1.5rem; }
+.profile-actions a { display:inline-flex; align-items:center; justify-content:space-between; gap:1.4rem; min-width:9rem; padding:.65rem .8rem; border:1px solid #8baec8; border-radius:.25rem; background:linear-gradient(#fff,#d9eaf5); box-shadow:inset 0 1px #fff,0 2px 4px rgba(39,77,104,.12); color:#215d8a; font-size:.68rem; font-weight:750; }
+.profile-actions a:first-child { border-color:#0871be; background:linear-gradient(#75c1f3,#1887d2 55%,#086bb5); color:#fff; box-shadow:inset 0 1px rgba(255,255,255,.6),0 2px 5px rgba(28,103,159,.24); }
+.profile-actions a:hover { filter:brightness(1.05); }
+.credits-list { margin:1.6rem 0 0; border-top:1px solid var(--line); }
+.credit-entry { display:grid; grid-template-columns:5rem minmax(0,1fr) 10rem; gap:1.2rem; align-items:start; padding:1.7rem 0; border-bottom:1px solid var(--line); }
+.credit-number { padding-top:.2rem; }
+.credit-main h2 { max-width:42rem; margin:.4rem 0 .65rem; font-size:clamp(1.2rem,1.7vw,1.65rem); line-height:1.15; letter-spacing:-.04em; }
+.credit-main p { max-width:47rem; margin:0; color:var(--muted); font-size:.82rem; line-height:1.65; }
+.credit-entry time { justify-self:end; color:var(--muted); font-size:.72rem; font-weight:650; white-space:nowrap; }
+:root[data-theme="dark"] .artist-identity { border-color:#6286a0; background:#2d4b61; }
+:root[data-theme="dark"] .artist-identity-label { border-color:#6286a0; background:linear-gradient(#415f75,#29475e); }
+:root[data-theme="dark"] .artist-identity-label span,:root[data-theme="dark"] .artist-facts dt,:root[data-theme="dark"] .credit-organization,:root[data-theme="dark"] .credit-number { color:#a2d6f7; }
+:root[data-theme="dark"] .profile-actions a { border-color:#6b9bbe; background:linear-gradient(#547994,#2d506a); color:#eff8ff; box-shadow:inset 0 1px rgba(255,255,255,.16); }
+:root[data-theme="dark"] .profile-actions a:first-child { border-color:#53a8e3; background:linear-gradient(#53ace9,#147cc7); }
+@media(max-width:900px) { .artist-layout { grid-template-columns:minmax(14rem,36%) minmax(0,1fr); }.artist-facts { grid-template-columns:1fr; }.credit-entry { grid-template-columns:4rem minmax(0,1fr); }.credit-entry time { grid-column:2; justify-self:start; } }
+@media(max-width:640px) { .library-main.library-profile { padding:0 1rem 1.5rem; }.profile-heading { flex-wrap:wrap; gap:.3rem .8rem; padding:1.15rem 0 .85rem; }.profile-heading span { width:100%; }.profile-heading p { display:none; }.artist-layout { grid-template-columns:1fr; gap:1.3rem; margin-top:1.25rem; }.artist-identity { grid-template-columns:7.5rem minmax(0,1fr); grid-template-rows:auto; }.artist-monogram { min-height:7.5rem; }.artist-monogram span { width:55%; font-size:1.5rem; }.artist-identity-label { align-content:center; border-top:0; border-left:1px solid #9db9cd; padding:.8rem; }.artist-lead { margin:0 0 1.1rem; }.artist-facts { grid-template-columns:1fr; }.artist-info .profile-actions { margin-top:0; }.credit-entry { grid-template-columns:3.3rem minmax(0,1fr); gap:.7rem; padding:1.2rem 0; }.credit-entry time { grid-column:2; }.credit-main p { font-size:.75rem; }.profile-actions { margin-top:1.2rem; } }

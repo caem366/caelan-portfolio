@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useParams, Navigate } from "react-router-dom";
 import Footer from "../components/Footer";
 import { projects } from "../data/projects";
 import { hasWhooshDemo, hasWhooshRepository, whooshLinks } from "../config/whoosh";
 import FlowCaseStudy from "./FlowCaseStudy";
+import CaseStudyPlayer from "../components/CaseStudyPlayer";
+import "../styles/case-booklet.css";
+import ProjectArtwork from "../components/ProjectArtwork";
+import { artworkIndex, libraryProjects, projectCategories, projectAccent } from "../data/library";
 
 type DecisionCardData = {
   title: string;
@@ -801,12 +804,16 @@ function WhooshCompetitiveLandscape() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="whoosh-case-study space-y-8">
       <section className="border-l-4 border-[var(--accent)] bg-[var(--surface-raised)] px-6 py-7 sm:px-8">
         <p className="eyebrow">01 / Problem</p>
         <h2 className="display mt-3 max-w-3xl text-4xl leading-none sm:text-5xl">Group spending creates friction long after the purchase.</h2>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-600">WHOOSH started with a familiar social pattern: one person books the Airbnb, buys the tickets, or covers dinner, then has to carry both the balance and the uncomfortable job of collecting from everyone else.</p>
         <p className="mt-5 max-w-3xl text-lg font-medium leading-relaxed text-zinc-900">“What if shared payment responsibility could be handled closer to the transaction itself?”</p>
+        <figure className="whoosh-opening-art" aria-label="WHOOSH project album artwork">
+          <ProjectArtwork index={artworkIndex.whoosh} slug="whoosh" />
+          <figcaption>Caelan Mason <span>01 / 08</span></figcaption>
+        </figure>
       </section>
 
       <section className="rounded-2xl border border-zinc-200 p-6 sm:p-8">
@@ -822,7 +829,9 @@ function WhooshCompetitiveLandscape() {
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-zinc-600">I researched existing approaches before deciding what to build: expense bookkeeping, repayment, real-time shared spending, and multi-source payment orchestration solve related but different problems.</p>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-zinc-200">
+      <section data-chapter-label="Competitive comparison" className="overflow-hidden rounded-2xl border border-zinc-200">
+        <details className="case-research-details">
+          <summary>Compare the approaches researched <span>4 products · full comparison</span></summary>
         <div className="overflow-x-auto">
           <table className="min-w-[940px] w-full border-collapse text-left">
             <thead className="bg-[var(--surface-raised)] text-xs uppercase tracking-[.12em] text-zinc-500">
@@ -839,6 +848,7 @@ function WhooshCompetitiveLandscape() {
             </tbody>
           </table>
         </div>
+        </details>
       </section>
 
       <section className="rounded-2xl border border-zinc-200 bg-[var(--surface-raised)] p-6 sm:p-8">
@@ -1033,31 +1043,50 @@ function TimeManagementCaseStudy() {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const storyRef = useRef<HTMLDivElement>(null);
+  const [tracklistTarget, setTracklistTarget] = useState<HTMLDivElement | null>(null);
+  const [readingMode, setReadingMode] = useState<"booklet" | "lyrics">("booklet");
+  const [chapterCount, setChapterCount] = useState(0);
+  const handleChaptersChange = useCallback((count: number) => setChapterCount(count), []);
   const project = projects.find((p) => p.slug === slug);
   const isMoodMusicProject = project?.slug === "mood-music-app";
   const isTimeManagementProject = project?.slug === "burnout-app";
   const isWhooshProject = project?.slug === "whoosh";
   const isFlowProject = project?.slug === "flow";
+  const previewImage = isWhooshProject ? "/images/whoosh/sandbox-preview-light.jpeg" : isTimeManagementProject ? "/images/time-management/final-screens/dashboard.jpg" : null;
+
+  useEffect(() => { if (!window.location.hash) window.scrollTo(0, 0); if (slug) sessionStorage.setItem("library-project", slug); }, [slug]);
 
   if (!project) {
     return <Navigate to="/projects" replace />;
   }
 
   return (
-    <div className="site-shell">
-      <Navbar />
+    <div className="site-shell case-page">
 
-      <main className={`mx-auto px-6 py-16 sm:px-8 sm:py-24 lg:py-28 ${isTimeManagementProject ? "max-w-6xl time-project-page" : isFlowProject ? "max-w-6xl flow-project-page" : "max-w-4xl"} ${isMoodMusicProject ? "mood-project-page" : ""}`}>
-        <Link
-          to="/projects"
-          className="inline-flex items-center text-sm text-zinc-600 hover:text-zinc-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-4 rounded-sm"
-        >
-          <span className="mr-2">&larr;</span>
-          Back to Projects
-        </Link>
-
-        {isTimeManagementProject ? <div className="mt-10 sm:mt-14"><TimeManagementCaseStudy /></div> : isFlowProject ? <div className="mt-10 sm:mt-14"><FlowCaseStudy /></div> : <div className="mt-12 space-y-12 sm:mt-16 sm:space-y-16">
-          <div className={`space-y-6 ${isMoodMusicProject ? "mood-project-hero" : ""}`}>
+      <main className="case-main">
+      <div className="case-layout">
+      <CaseStudyPlayer project={project} storyRef={storyRef} tracklistTarget={tracklistTarget} readingMode={readingMode} onReadingModeChange={setReadingMode} onChaptersChange={handleChaptersChange} />
+      <header className="case-album" style={{ "--case-accent": projectAccent[project.slug] } as React.CSSProperties}>
+        <div className={`case-album-art ${previewImage ? "case-album-art--preview" : ""}`}>
+          {previewImage ? <img src={previewImage} alt={`${project.title} product preview`} /> : <ProjectArtwork index={artworkIndex[project.slug]} slug={project.slug} />}
+        </div>
+        <div className="case-album-info">
+          <p className="case-album-kicker">CAELAN. / ALBUM BOOKLET / {String(libraryProjects.findIndex((item) => item.slug === project.slug) + 1).padStart(2, "0")}</p>
+          {isFlowProject || isTimeManagementProject || isMoodMusicProject ? <p className="case-album-title">{project.title}</p> : <h1 className="case-album-title">{project.title}</h1>}
+          {project.inProgress && !isMoodMusicProject && <span className="case-album-status">In Progress</span>}
+          <p className="case-album-description">{project.tagline}</p>
+          <dl className="case-album-facts"><div><dt>Role</dt><dd>{project.role}</dd></div><div><dt>Category</dt><dd>{projectCategories[project.slug]?.join(" · ")}</dd></div><div><dt>Tracks</dt><dd>{chapterCount || "—"} {chapterCount === 1 ? "chapter" : "chapters"}</dd></div></dl>
+          <div className="case-album-stack">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+          {isWhooshProject && <p className="case-album-contribution">Product Strategy · User Research · UX Design · Full-Stack Engineering</p>}
+          <div className="case-album-actions"><a className="case-album-begin" href={`#chapter-${project.slug}-1`}>Begin reading ↓</a><div className="case-reading-modes" role="group" aria-label="Reading mode"><button type="button" aria-pressed={readingMode === "booklet"} onClick={() => setReadingMode("booklet")}>Booklet</button><button type="button" aria-pressed={readingMode === "lyrics"} onClick={() => setReadingMode("lyrics")}>Lyrics</button></div></div>
+          <div className="case-album-links">{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}{project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}{project.figma && <a href={project.figma} target="_blank" rel="noopener noreferrer">Figma ↗</a>}{project.slides && <a href={project.slides}>Presentation ↗</a>}</div>
+        </div>
+      </header>
+      <div ref={setTracklistTarget} className="case-tracklist-anchor" style={{ "--case-accent": projectAccent[project.slug] } as React.CSSProperties} />
+      <div ref={storyRef} data-reading-mode={readingMode} style={{ "--case-accent": projectAccent[project.slug] } as React.CSSProperties} className={`case-story case-booklet-body mx-auto max-w-6xl ${isTimeManagementProject ? "time-project-page" : isFlowProject ? "flow-project-page" : isWhooshProject ? "whoosh-project-page" : ""} ${isMoodMusicProject ? "mood-project-page" : ""}`}>
+        {isTimeManagementProject ? <div className="mt-10 sm:mt-14"><TimeManagementCaseStudy /></div> : isFlowProject ? <div className="mt-10 sm:mt-14"><FlowCaseStudy /></div> : <div className="generic-case-study mt-12 space-y-12 sm:mt-16 sm:space-y-16">
+          {isMoodMusicProject && <div className="space-y-6 mood-project-hero">
             <div className="flex items-start justify-between gap-4">
               <h1 className="display text-5xl leading-[.95] sm:text-7xl">
                 {project.title}
@@ -1069,52 +1098,34 @@ export default function ProjectDetail() {
               )}
             </div>
             <p className="max-w-3xl text-lg leading-relaxed text-zinc-600">{project.tagline}</p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="px-4 py-2 text-sm text-zinc-600 border border-zinc-200 rounded-xl"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="border-l-2 border-zinc-200 pl-8 py-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-zinc-500 mb-3">
-              Role
-            </h2>
-            <p className="text-base text-zinc-900">{project.role}</p>
-            {isWhooshProject && <p className="mt-2 text-sm leading-6 text-zinc-600">Product Strategy · User Research · UX Design · Full-Stack Engineering</p>}
-          </div>
+          </div>}
 
           {isMoodMusicProject ? (
             <MoodMusicEnhancements highlights={project.highlights} />
           ) : isWhooshProject ? (
             <WhooshCompetitiveLandscape />
           ) : (
-            <div className="border border-zinc-200 rounded-2xl p-8 sm:p-12">
-              <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 mb-8">
-                Key Highlights
-              </h2>
-              <ul className="space-y-6">
-                {project.highlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    className="flex items-start leading-relaxed text-zinc-600 text-base"
-                  >
-                    <span className="mr-4 mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-zinc-400"></span>
-                    <span>{highlight}</span>
-                  </li>
+            <div data-chapter data-chapter-label="Project at a glance" className="case-editorial-section">
+              <p className="case-section-kicker">01 / The work</p>
+              <h2>Project at a glance</h2>
+              <ol className="case-highlight-list">
+                {project.highlights.slice(0, 4).map((highlight, index) => (
+                  <li key={highlight}><span className="case-highlight-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{highlight}</span></li>
                 ))}
-              </ul>
+              </ol>
+              {project.highlights.length > 4 && <details className="case-research-details case-more-details">
+                <summary>More project details <span>{project.highlights.length - 4} additional notes</span></summary>
+                <ol className="case-highlight-list" start={5}>
+                  {project.highlights.slice(4).map((highlight, index) => (
+                    <li key={highlight}><span className="case-highlight-number" aria-hidden="true">{String(index + 5).padStart(2, "0")}</span><span>{highlight}</span></li>
+                  ))}
+                </ol>
+              </details>}
             </div>
           )}
 
           {project.figma && !isTimeManagementProject && (
-            <div className="border border-zinc-200 rounded-2xl p-5 sm:p-8">
+            <div data-chapter data-chapter-label="Design Preview" className="border border-zinc-200 rounded-2xl p-5 sm:p-8">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-2xl font-semibold tracking-tight text-zinc-900">
@@ -1145,7 +1156,7 @@ export default function ProjectDetail() {
           )}
 
           {project.slides && project.embedSlides && (
-            <div className="border border-zinc-200 rounded-2xl p-8 sm:p-12">
+            <div data-chapter data-chapter-label="Project Presentation" className="border border-zinc-200 rounded-2xl p-8 sm:p-12">
               <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 mb-8">
                 Project Presentation
               </h2>
@@ -1215,6 +1226,8 @@ export default function ProjectDetail() {
             )}
           </div>
         </div>}
+      </div>
+      </div>
       </main>
       <Footer />
     </div>
