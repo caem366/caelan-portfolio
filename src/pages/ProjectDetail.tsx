@@ -7,7 +7,7 @@ import FlowCaseStudy from "./FlowCaseStudy";
 import CaseStudyPlayer from "../components/CaseStudyPlayer";
 import "../styles/case-booklet.css";
 import ProjectArtwork from "../components/ProjectArtwork";
-import { artworkIndex, libraryProjects, projectCategories, projectAccent } from "../data/library";
+import { artworkIndex, libraryProjects, projectCategories } from "../data/library";
 
 type DecisionCardData = {
   title: string;
@@ -913,9 +913,11 @@ function WhooshCompetitiveLandscape() {
               Open in Figma <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="whoosh-figma-embed">
+          <details className="whoosh-figma-embed">
+            <summary>Preview embedded prototype</summary>
+            <p>If the embedded preview does not load, <a href={figmaUrl} target="_blank" rel="noopener noreferrer">open the prototype in Figma ↗</a>.</p>
             <iframe src={figmaEmbedUrl} title="WHOOSH group payment prototype in Figma" loading="lazy" allowFullScreen />
-          </div>
+          </details>
         </div>
       </section>
 
@@ -1067,7 +1069,7 @@ export default function ProjectDetail() {
       <main className="case-main">
       <div className="case-layout">
       <CaseStudyPlayer project={project} storyRef={storyRef} tracklistTarget={tracklistTarget} readingMode={readingMode} onReadingModeChange={setReadingMode} onChaptersChange={handleChaptersChange} />
-      <header className="case-album" style={{ "--case-accent": projectAccent[project.slug] } as React.CSSProperties}>
+      <header className="case-album">
         <div className={`case-album-art ${previewImage ? "case-album-art--preview" : ""}`}>
           {previewImage ? <img src={previewImage} alt={`${project.title} product preview`} /> : <ProjectArtwork index={artworkIndex[project.slug]} slug={project.slug} />}
         </div>
@@ -1083,8 +1085,8 @@ export default function ProjectDetail() {
           <div className="case-album-links">{project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}{project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}{project.figma && <a href={project.figma} target="_blank" rel="noopener noreferrer">Figma ↗</a>}{project.slides && <a href={project.slides}>Presentation ↗</a>}</div>
         </div>
       </header>
-      <div ref={setTracklistTarget} className="case-tracklist-anchor" style={{ "--case-accent": projectAccent[project.slug] } as React.CSSProperties} />
-      <div ref={storyRef} data-reading-mode={readingMode} style={{ "--case-accent": projectAccent[project.slug] } as React.CSSProperties} className={`case-story case-booklet-body mx-auto max-w-6xl ${isTimeManagementProject ? "time-project-page" : isFlowProject ? "flow-project-page" : isWhooshProject ? "whoosh-project-page" : ""} ${isMoodMusicProject ? "mood-project-page" : ""}`}>
+      <div ref={setTracklistTarget} className="case-tracklist-anchor" />
+      <div ref={storyRef} data-reading-mode={readingMode} className={`case-story case-booklet-body mx-auto max-w-6xl ${isTimeManagementProject ? "time-project-page" : isFlowProject ? "flow-project-page" : isWhooshProject ? "whoosh-project-page" : ""} ${isMoodMusicProject ? "mood-project-page" : ""}`}>
         {isTimeManagementProject ? <div className="mt-10 sm:mt-14"><TimeManagementCaseStudy /></div> : isFlowProject ? <div className="mt-10 sm:mt-14"><FlowCaseStudy /></div> : <div className="generic-case-study mt-12 space-y-12 sm:mt-16 sm:space-y-16">
           {isMoodMusicProject && <div className="space-y-6 mood-project-hero">
             <div className="flex items-start justify-between gap-4">
