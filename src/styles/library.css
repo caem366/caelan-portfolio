@@ -326,3 +326,13 @@
 .library-sidebar{top:9.5rem;height:calc(100vh - 9.5rem)}
 @media(max-width:640px){.library-player{grid-template-columns:minmax(0,1fr);grid-template-rows:4.3rem 2.7rem;height:7rem;padding:0 .75rem}.library-player:not(:has(.library-search)){grid-template-rows:4.3rem;height:4.3rem}.library-player-current{grid-column:1;grid-row:1}.library-search{grid-column:1;grid-row:2;width:100%;max-width:none}.library-sidebar{top:auto;height:auto}}
 .library-page,.library-shell{min-height:calc(100vh - 4.5rem)}
+
+/* Keep the mobile library navigation visible without a hidden horizontal strip. */
+@media(max-width:640px){
+  .library-sidebar{flex-wrap:wrap;overflow:visible;white-space:normal}
+  .library-sidebar nav[aria-label="Project categories"]{flex:none;flex-wrap:wrap;width:100%;padding:.4rem 0 0;border-left:0;border-top:1px solid var(--line)}
+  .library-sidebar .library-secondary{flex:none;flex-wrap:wrap;width:100%;padding:.4rem 0 0;border-left:0;border-top:1px solid var(--line)}
+  .album-card strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
+  .library-player-title strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
+}
+:root[data-theme="dark"] .library-sidebar nav a:not(.is-active){color:#e4f0f8}

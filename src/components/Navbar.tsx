@@ -22,8 +22,8 @@ export default function Navbar() {
     <NavLink to="/" className="global-brand" aria-label="Caelan home" onClick={() => setMenuOpen(false)}>CAELAN<span>.</span></NavLink>
     <nav id="global-navigation" className={menuOpen ? "is-open" : ""} aria-label="Global navigation" onClick={() => setMenuOpen(false)}>
       <NavLink to="/projects">Open Full Library <span aria-hidden="true">↗</span></NavLink>
-      <NavLink to="/about">Artist Info</NavLink>
-      <NavLink to="/experience">Credits</NavLink>
+      <NavLink to="/about" aria-label="Artist Info — About Caelan Mason" title="About Caelan Mason">Artist Info</NavLink>
+      <NavLink to="/experience" aria-label="Credits — Professional experience" title="Professional experience">Credits</NavLink>
       <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
     </nav>
     <div className="global-header-actions">

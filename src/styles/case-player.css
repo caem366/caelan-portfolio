@@ -27,3 +27,4 @@
 @media(max-width:700px){.case-tracklist-anchor{margin:0}.case-tracklist{border-radius:0}.case-tracklist-tracks{columns:1}.case-tracklist-heading{padding:.7rem 1rem}.case-tracklist-heading h2{font-size:.85rem}.case-tracklist-heading>span{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){.case-tracklist-tracks button{transition:none}}
 .case-player{top:4.5rem}
+@media(max-width:700px){.case-page footer{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}}
